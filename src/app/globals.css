@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --arabic-font-size: 24px;
+  --translation-font-size: 16px;
+  --arabic-font-family: 'Amiri', serif;
+}
+
+.arabic-text {
+  font-family: var(--arabic-font-family);
+  font-size: var(--arabic-font-size);
+  line-height: 2;
+  direction: rtl;
+}
+
+.translation-text {
+  font-size: var(--translation-font-size);
+  line-height: 1.6;
+}
+
+@theme {
+  --color-primary-50: #f0f9f6;
+  --color-primary-100: #d1ede2;
+  --color-primary-200: #a3dbc6;
+  --color-primary-300: #74c4a5;
+  --color-primary-400: #4ba884;
+  --color-primary-500: #2d8c6a;
+  --color-primary-600: #227056;
+  --color-primary-700: #1d5a47;
+  --color-primary-800: #1a493b;
+  --color-primary-900: #173d32;
+  --color-primary-950: #0c231d;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+}
