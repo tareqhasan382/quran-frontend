@@ -5,11 +5,11 @@ export const revalidate = 3600; // Revalidate every hour (SSG)
 
 export default async function HomePage() {
   const surahs = await SurahService.getSurahs();
-
+ 
   return (
     <div className="space-y-8">
       <section className="text-center space-y-4 py-12 bg-primary-900 rounded-3xl text-white px-4">
-        <h1 className="text-4xl md:text-5xl font-bold">The Noble Quran</h1>
+        <h1 className="text-4xl md:text-5xl font-bold">The Holy Quran</h1>
         <p className="text-primary-100 max-w-2xl mx-auto text-lg">
           Read and study the Quran with translations and search capabilities.
         </p>

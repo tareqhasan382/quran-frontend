@@ -7,7 +7,7 @@ export function useSearch(query: string) {
     queryFn: ({ pageParam }) => SearchService.searchAyahs(query, pageParam),
     initialPageParam: undefined as number | undefined,
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
-    enabled: !!query && query.length > 2,
+    enabled: !!query && query.length >= 2,
     staleTime: 0, // Always fresh
   });
 }
