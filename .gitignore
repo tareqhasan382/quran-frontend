@@ -16,9 +16,6 @@
 # Environment Variables
 # These should NOT be tracked by version control
 .env*.local
-.env
-.env.production
-.env.development
 
 # Debug and Logs
 npm-debug.log*
@@ -31,9 +28,9 @@ yarn-error.log*
 # System / Editor files
 .DS_Store
 *.pem
-.vscode/
 .idea/
 
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+config.bat

@@ -6,6 +6,7 @@ import { Search, Loader2, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useInView } from "react-intersection-observer";
 import { useSettings } from "@/modules/settings/components/SettingsProvider";
+import { SurahCard } from "@/modules/surah/components/SurahCard";
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
@@ -44,7 +45,7 @@ export default function SearchPage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
           <input
             type="text"
-            placeholder="Search by translation text (e.g., 'merciful', 'paradise')..."
+            placeholder="Search by surah name or translation text (e.g., 'Ya-Sin', 'Merciful')..."
             className="w-full pl-12 pr-6 py-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 bg-slate-50 transition-all text-lg"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -53,6 +54,18 @@ export default function SearchPage() {
       </div>
 
       <div className="space-y-4">
+        {/* Matched Surahs Section */}
+        {data?.pages[0]?.surahs && data.pages[0].surahs.length > 0 && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold text-slate-800 px-2">Matched Surahs</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {data.pages[0].surahs.map((surah) => (
+                <SurahCard key={surah._id} surah={surah} />
+              ))}
+            </div>
+          </div>
+        )}
+
         {isLoading && (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <Loader2 className="w-8 h-8 text-primary-500 animate-spin" />
